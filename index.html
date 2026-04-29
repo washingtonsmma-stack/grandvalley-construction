@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Scale Renovation | Toronto & GTA Renovation Experts</title>
+  <meta name="description" content="Grand Scale Renovation — Toronto's trusted renovation contractors. Kitchens, bathrooms, basements, and full home renovations across the GTA. Call 647 498 3998." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ══════════════════════════════════════════
+       RESET & TOKENS
+    ══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black:   #0c0b0a;
+      --coal:    #161513;
+      --dark:    #1d1c19;
+      --mid:     #2a2824;
+      --gold:    #c8963a;
+      --gold-lt: #e0ab50;
+      --gold-dk: #a67828;
+      --cream:   #f2ede4;
+      --white:   #ffffff;
+      --mute:    #7e7b74;
+      --head:    'Playfair Display', Georgia, serif;
+      --body:    'DM Sans', system-ui, sans-serif;
+      --ease:    cubic-bezier(.25,.46,.45,.94);
+      --r:       1280px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body); background: var(--dark); color: var(--cream); overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; }
+
+    /* ══════════════════════════════════════════
+       UTILITY
+    ══════════════════════════════════════════ */
+    .wrap    { max-width: var(--r); margin: 0 auto; padding: 0 48px; }
+    .tag-pill {
+      display: inline-block; font-size: 11px; font-weight: 600;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid var(--gold);
+      padding: 5px 16px; border-radius: 2px;
+    }
+    .btn-gold {
+      display: inline-block; background: var(--gold);
+      color: var(--black); font-family: var(--body);
+      font-size: 15px; font-weight: 700;
+      padding: 15px 38px; border-radius: 3px; border: none; cursor: pointer;
+      letter-spacing: .03em; transition: background .2s, transform .2s;
+    }
+    .btn-gold:hover { background: var(--gold-lt); transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-block; border: 1.5px solid rgba(242,237,228,.28);
+      color: var(--cream); font-size: 15px; font-weight: 500;
+      padding: 15px 38px; border-radius: 3px;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* section heading block */
+    .sh { margin-bottom: 64px; }
+    .sh .tag-pill { margin-bottom: 20px; }
+    .sh h2 {
+      font-family: var(--head); font-size: clamp(30px, 3.6vw, 50px);
+      font-weight: 700; color: var(--white); line-height: 1.12;
+    }
+    .sh p { font-size: 15px; color: var(--mute); line-height: 1.75; margin-top: 16px; max-width: 520px; }
+
+    /* ══════════════════════════════════════════
+       NAV
+    ══════════════════════════════════════════ */
+    #nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 900;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      transition: background .35s var(--ease), backdrop-filter .35s, border-color .35s;
+      border-bottom: 1px solid transparent;
+    }
+    #nav.solid {
+      background: rgba(12,11,10,.93);
+      backdrop-filter: blur(16px);
+      border-color: rgba(200,150,58,.14);
+    }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo svg { height: 46px; }
+    .logo-words { display: flex; flex-direction: column; }
+    .logo-main { font-family: var(--head); font-size: 17px; font-weight: 700; color: var(--white); line-height: 1.1; }
+    .logo-sub  { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+
+    .nav-links { display: flex; align-items: center; gap: 34px; list-style: none; }
+    .nav-links a { color: var(--cream); font-size: 14px; font-weight: 400; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--black) !important;
+      font-weight: 600 !important; padding: 10px 24px; border-radius: 3px;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--gold-lt) !important; }
+
+    /* hamburger */
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .burger span { display: block; width: 26px; height: 2px; background: var(--cream); border-radius: 2px; transition: .3s; }
+
+    /* mobile overlay */
+    #mob {
+      display: none; position: fixed; inset: 0; z-index: 950;
+      background: rgba(12,11,10,.97);
+      flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+    }
+    #mob.open { display: flex; }
+    #mob a { font-family: var(--head); font-size: 30px; font-weight: 700; color: var(--white); transition: color .2s; }
+    #mob a:hover { color: var(--gold); }
+    #mob-close { position: absolute; top: 26px; right: 40px; font-size: 30px; color: var(--mute); background: none; border: none; cursor: pointer; }
+
+    /* ══════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════ */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    /* Full bleed background photo */
+    .hero-bg-img {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1800&auto=format&fit=crop&q=80') center/cover no-repeat;
+    }
+    .hero-bg-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(100deg, rgba(12,11,10,.92) 40%, rgba(12,11,10,.55) 75%, rgba(12,11,10,.3) 100%);
+    }
+    /* gold dot grid */
+    .hero-dots {
+      position: absolute; bottom: 80px; right: 80px;
+      width: 180px; height: 180px; z-index: 1;
+      background-image: radial-gradient(circle, rgba(200,150,58,.45) 1.5px, transparent 1.5px);
+      background-size: 18px 18px; pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 140px 0 100px 80px;
+      max-width: 680px;
+      animation: fadeUp .9s var(--ease) both;
+    }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:none; } }
+
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+      animation: fadeUp .9s .12s var(--ease) both;
+    }
+    .hero-eyebrow::before { content:''; display:block; width:40px; height:1px; background: var(--gold); }
+    .hero-eyebrow span { font-size: 11px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:600; }
+
+    .hero-h1 {
+      font-family: var(--head); font-size: clamp(40px,5.8vw,78px);
+      font-weight: 900; color: var(--white); line-height: 1.04;
+      margin-bottom: 26px;
+      animation: fadeUp .9s .22s var(--ease) both;
+    }
+    .hero-h1 em { font-style:normal; color:var(--gold); }
+
+    .hero-sub {
+      font-size: 17px; font-weight: 300; color: rgba(242,237,228,.72);
+      line-height: 1.72; max-width: 500px; margin-bottom: 46px;
+      animation: fadeUp .9s .32s var(--ease) both;
+    }
+    .hero-btns { display:flex; gap:16px; flex-wrap:wrap; animation: fadeUp .9s .42s var(--ease) both; }
+
+    .hero-stats {
+      display: flex; gap: 48px; margin-top: 64px;
+      padding-top: 36px; border-top: 1px solid rgba(242,237,228,.1);
+      animation: fadeUp .9s .52s var(--ease) both;
+    }
+    .stat-n { font-family:var(--head); font-size:38px; font-weight:900; color:var(--gold); line-height:1; }
+    .stat-l { font-size:11px; color:var(--mute); letter-spacing:.1em; text-transform:uppercase; margin-top:5px; }
+
+    /* ══════════════════════════════════════════
+       MARQUEE STRIP
+    ══════════════════════════════════════════ */
+    .marquee { background:var(--gold); overflow:hidden; padding:13px 0; }
+    .marquee-t {
+      display:flex; white-space:nowrap;
+      animation: scroll 28s linear infinite;
+    }
+    .marquee-t span {
+      font-size:12px; font-weight:700; letter-spacing:.14em;
+      text-transform:uppercase; color:var(--black); padding:0 24px;
+    }
+    .marquee-t span::before { content:'◆'; margin-right:24px; opacity:.45; }
+    @keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ══════════════════════════════════════════
+       SERVICES
+    ══════════════════════════════════════════ */
+    #services { padding: 120px 0; background: var(--coal); }
+
+    .svc-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
+    }
+    .svc-card {
+      background: var(--dark); padding: 48px 38px;
+      border: 1px solid rgba(255,255,255,.05);
+      position: relative; overflow: hidden;
+      transition: background .25s, border-color .25s;
+    }
+    .svc-card::after {
+      content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+      background:var(--gold); transform:scaleX(0); transform-origin:left;
+      transition: transform .35s var(--ease);
+    }
+    .svc-card:hover { background:var(--mid); border-color:rgba(200,150,58,.18); }
+    .svc-card:hover::after { transform:scaleX(1); }
+    .svc-no {
+      position:absolute; top:16px; right:24px;
+      font-family:var(--head); font-size:72px; font-weight:900;
+      color:rgba(200,150,58,.06); line-height:1;
+    }
+    .svc-ico {
+      width:50px; height:50px; border:1.5px solid rgba(200,150,58,.35); border-radius:4px;
+      display:flex; align-items:center; justify-content:center; margin-bottom:26px;
+      transition:border-color .25s;
+    }
+    .svc-card:hover .svc-ico { border-color:var(--gold); }
+    .svc-ico svg { width:24px; height:24px; stroke:var(--gold); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    .svc-name { font-family:var(--head); font-size:21px; font-weight:700; color:var(--white); margin-bottom:12px; }
+    .svc-desc { font-size:14px; color:var(--mute); line-height:1.78; }
+
+    /* ══════════════════════════════════════════
+       BEFORE/AFTER + PROJECT GALLERY
+    ══════════════════════════════════════════ */
+    #projects { padding: 120px 0; background: var(--dark); }
+
+    /* big bento-style grid */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 340px 280px 320px;
+      gap: 14px;
+    }
+    /* card positions */
+    .g1  { grid-column: 1/8;  grid-row: 1; }
+    .g2  { grid-column: 8/13; grid-row: 1; }
+    .g3  { grid-column: 1/5;  grid-row: 2; }
+    .g4  { grid-column: 5/9;  grid-row: 2; }
+    .g5  { grid-column: 9/13; grid-row: 2; }
+    .g6  { grid-column: 1/6;  grid-row: 3; }
+    .g7  { grid-column: 6/13; grid-row: 3; }
+
+    .gc {
+      position: relative; overflow: hidden; border-radius: 5px; cursor: default;
+    }
+    .gc img {
+      width:100%; height:100%; object-fit:cover;
+      transition: transform .65s var(--ease);
+    }
+    .gc:hover img { transform: scale(1.06); }
+    .gc-info {
+      position:absolute; inset:0;
+      background: linear-gradient(to top, rgba(10,9,8,.88) 0%, transparent 55%);
+      display:flex; flex-direction:column; justify-content:flex-end; padding:24px 26px;
+      opacity:0; transition:opacity .3s;
+    }
+    .gc:hover .gc-info { opacity:1; }
+    .gc-loc  { font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:5px; }
+    .gc-name { font-family:var(--head); font-size:19px; font-weight:700; color:var(--white); }
+    .gc-type { font-size:12px; color:rgba(242,237,228,.6); margin-top:3px; }
+
+    /* ══════════════════════════════════════════
+       WHY US
+    ══════════════════════════════════════════ */
+    #why { padding: 120px 0; background: var(--coal); }
+    .why-layout { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+
+    /* Photo stack */
+    .photo-stack { position:relative; height:560px; }
+    .ps-main {
+      position:absolute; top:0; left:0; right:60px; bottom:60px;
+      border-radius:5px; overflow:hidden;
+    }
+    .ps-main img { width:100%; height:100%; object-fit:cover; }
+    .ps-accent {
+      position:absolute; bottom:0; right:0; width:58%; height:46%;
+      border-radius:5px; overflow:hidden;
+      border:4px solid var(--coal);
+    }
+    .ps-accent img { width:100%; height:100%; object-fit:cover; }
+    .ps-badge {
+      position:absolute; top:32px; right:48px;
+      background:var(--gold); color:var(--black);
+      padding:22px 26px; border-radius:4px; text-align:center;
+    }
+    .ps-badge-n { font-family:var(--head); font-size:44px; font-weight:900; line-height:1; }
+    .ps-badge-t { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-top:4px; }
+
+    .why-pts { margin-top:44px; display:flex; flex-direction:column; gap:32px; }
+    .why-pt  { display:flex; gap:20px; }
+    .why-pt-ico {
+      flex-shrink:0; width:48px; height:48px; border-radius:3px;
+      background:rgba(200,150,58,.1);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .why-pt-ico svg { width:22px; height:22px; stroke:var(--gold); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    .why-pt-h { font-family:var(--head); font-size:18px; font-weight:700; color:var(--white); margin-bottom:6px; }
+    .why-pt-p { font-size:14px; color:var(--mute); line-height:1.72; }
+
+    /* ══════════════════════════════════════════
+       REVIEWS
+    ══════════════════════════════════════════ */
+    #reviews { padding: 100px 0; background: var(--dark); }
+    .reviews-top { display:flex; align-items:flex-end; justify-content:space-between; gap:32px; margin-bottom:56px; }
+    .reviews-score { text-align:right; }
+    .rs-n  { font-family:var(--head); font-size:60px; font-weight:900; color:var(--gold); line-height:1; }
+    .rs-s  { font-size:20px; color:var(--gold); letter-spacing:3px; margin-top:4px; }
+    .rs-l  { font-size:12px; color:var(--mute); margin-top:5px; }
+
+    .reviews-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    .rv {
+      background:var(--mid); border:1px solid rgba(255,255,255,.06);
+      border-radius:5px; padding:40px 36px;
+    }
+    .rv-stars { color:var(--gold); font-size:15px; letter-spacing:2px; margin-bottom:20px; }
+    .rv-text  { font-size:15px; font-style:italic; color:var(--cream); line-height:1.8; margin-bottom:28px; }
+    .rv-auth  { display:flex; align-items:center; gap:14px; }
+    .rv-av {
+      width:44px; height:44px; border-radius:50%;
+      background:var(--dark); display:flex; align-items:center; justify-content:center;
+      font-family:var(--head); font-size:15px; font-weight:700; color:var(--gold); flex-shrink:0;
+    }
+    .rv-name { font-weight:600; font-size:15px; color:var(--white); }
+    .rv-loc  { font-size:12px; color:var(--mute); margin-top:2px; }
+
+    /* ══════════════════════════════════════════
+       CONTACT
+    ══════════════════════════════════════════ */
+    #contact { padding: 120px 0; background: var(--coal); }
+    .contact-layout { display:grid; grid-template-columns:1fr 1.1fr; gap:80px; }
+
+    .c-info-cards { display:flex; flex-direction:column; gap:0; margin-top:40px; }
+    .c-card { display:flex; gap:20px; padding:22px 0; border-bottom:1px solid rgba(255,255,255,.07); }
+    .c-card:first-child { padding-top:0; }
+    .c-ico {
+      flex-shrink:0; width:48px; height:48px; border-radius:3px;
+      background:rgba(200,150,58,.09); display:flex; align-items:center; justify-content:center;
+    }
+    .c-ico svg { width:22px; height:22px; stroke:var(--gold); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    .c-lbl { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:5px; }
+    .c-val { font-size:15px; color:var(--cream); line-height:1.55; }
+    .c-val a { color:var(--cream); transition:color .2s; }
+    .c-val a:hover { color:var(--gold); }
+
+    .areas {
+      margin-top:32px; padding:28px 30px;
+      background:rgba(200,150,58,.07); border:1px solid rgba(200,150,58,.18); border-radius:4px;
+    }
+    .areas h4 { font-family:var(--head); font-size:17px; color:var(--white); margin-bottom:10px; }
+    .areas p  { font-size:13px; color:var(--mute); line-height:1.7; }
+
+    /* form */
+    .c-form {}
+    .f-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+    .fg { margin-bottom:14px; }
+    .fg label {
+      display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--mute); font-weight:500; margin-bottom:7px;
+    }
+    .fg input, .fg select, .fg textarea {
+      width:100%; background:var(--dark); border:1px solid rgba(255,255,255,.1);
+      color:var(--cream); font-family:var(--body); font-size:15px;
+      padding:13px 16px; border-radius:3px; outline:none; transition:border-color .2s;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color:var(--gold); }
+    .fg textarea { resize:vertical; min-height:114px; }
+    .fg select option { background:var(--dark); }
+    .f-submit {
+      width:100%; background:var(--gold); color:var(--black);
+      font-family:var(--body); font-size:15px; font-weight:700;
+      padding:16px; border:none; border-radius:3px; cursor:pointer;
+      letter-spacing:.04em; transition:background .2s;
+    }
+    .f-submit:hover { background:var(--gold-lt); }
+    .f-note { font-size:12px; color:var(--mute); text-align:center; margin-top:12px; }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    footer { background:var(--black); border-top:1px solid rgba(255,255,255,.07); padding:60px 0 32px; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+    .f-brand-name { font-family:var(--head); font-size:20px; font-weight:700; color:var(--white); margin:14px 0 10px; }
+    .f-brand-p  { font-size:13px; color:var(--mute); line-height:1.7; max-width:250px; }
+    .f-brand-addr { margin-top:20px; font-size:13px; color:var(--mute); line-height:1.8; }
+    .f-brand-addr a { color:var(--mute); transition:color .2s; }
+    .f-brand-addr a:hover { color:var(--cream); }
+    .fc-h { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:20px; }
+    .fc-l { list-style:none; display:flex; flex-direction:column; gap:11px; }
+    .fc-l a { font-size:14px; color:var(--mute); transition:color .2s; }
+    .fc-l a:hover { color:var(--cream); }
+    .f-bottom {
+      border-top:1px solid rgba(255,255,255,.07); padding-top:26px;
+      display:flex; justify-content:space-between; align-items:center;
+      font-size:12px; color:var(--mute); gap:16px; flex-wrap:wrap;
+    }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════ */
+    @media(max-width:1100px){
+      .svc-grid { grid-template-columns:repeat(2,1fr); }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .gallery {
+        grid-template-columns: repeat(2,1fr);
+        grid-template-rows: auto;
+      }
+      .g1,.g2,.g3,.g4,.g5,.g6,.g7 { grid-column:auto; grid-row:auto; }
+    }
+    @media(max-width:900px){
+      #nav { padding:16px 24px; }
+      .nav-links { display:none; }
+      .burger { display:flex; }
+      .hero-content { padding:130px 0 80px 28px; }
+      .wrap { padding:0 28px; }
+      .why-layout { grid-template-columns:1fr; }
+      .photo-stack { display:none; }
+      .contact-layout { grid-template-columns:1fr; }
+      .reviews-grid { grid-template-columns:1fr; }
+      .gallery { grid-template-columns:1fr 1fr; grid-template-rows: auto; }
+      .g1,.g2,.g3,.g4,.g5,.g6,.g7 { grid-column:auto; grid-row:auto; height:240px; }
+    }
+    @media(max-width:640px){
+      .wrap { padding:0 20px; }
+      .svc-grid { grid-template-columns:1fr; }
+      .gallery { grid-template-columns:1fr; }
+      .g1,.g2,.g3,.g4,.g5,.g6,.g7 { height:220px; }
+      .f-row { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr; }
+      .hero-stats { gap:28px; }
+      .reviews-top { flex-direction:column; align-items:flex-start; }
+      .reviews-score { text-align:left; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════ NAV ═══════ -->
+<nav id="nav">
+  <a href="#" class="logo" aria-label="Home">
+    <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+      <rect width="52" height="52" rx="5" fill="#c8963a"/>
+      <path d="M31 17H21Q14 17 14 24V28Q14 35 21 35H31V27H25" stroke="#0c0b0a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="33" y="17" width="6" height="6" rx="1.5" fill="#0c0b0a" opacity=".35"/>
+    </svg>
+    <div class="logo-words">
+      <span class="logo-main">Grand Scale</span>
+      <span class="logo-sub">Renovation</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Free Quote</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- mobile overlay -->
+<div id="mob">
+  <button id="mob-close">✕</button>
+  <a href="#services"     onclick="closeMob()">Services</a>
+  <a href="#projects"     onclick="closeMob()">Projects</a>
+  <a href="#why"          onclick="closeMob()">About</a>
+  <a href="#reviews"      onclick="closeMob()">Reviews</a>
+  <a href="#contact"      onclick="closeMob()">Free Quote</a>
+</div>
+
+<!-- ═══════ HERO ═══════ -->
+<section id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content wrap">
+    <div class="hero-eyebrow"><span>Toronto &amp; GTA Renovation Experts</span></div>
+    <h1 class="hero-h1">Built to Last.<br/><em>Designed</em> to Impress.</h1>
+    <p class="hero-sub">From Etobicoke to Scarborough — we transform GTA homes with expert craftsmanship, honest timelines, and no hidden costs. Guaranteed.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-gold">Get a Free Quote</a>
+      <a href="#projects" class="btn-ghost">See Our Work</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">200+</div><div class="stat-l">Projects Completed</div></div>
+      <div><div class="stat-n">6+</div><div class="stat-l">Years in the GTA</div></div>
+      <div><div class="stat-n">100%</div><div class="stat-l">Licensed &amp; Insured</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ MARQUEE ═══════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-t">
+    <span>Kitchen Renovations</span><span>Bathroom Remodels</span><span>Basement Finishing</span>
+    <span>Custom Additions</span><span>Flooring &amp; Tile</span><span>Painting &amp; Drywall</span>
+    <span>Deck &amp; Outdoor</span><span>Full Home Renovations</span>
+    <span>Kitchen Renovations</span><span>Bathroom Remodels</span><span>Basement Finishing</span>
+    <span>Custom Additions</span><span>Flooring &amp; Tile</span><span>Painting &amp; Drywall</span>
+    <span>Deck &amp; Outdoor</span><span>Full Home Renovations</span>
+  </div>
+</div>
+
+<!-- ═══════ SERVICES ═══════ -->
+<section id="services">
+  <div class="wrap">
+    <div class="sh">
+      <span class="tag-pill">Our Services</span>
+      <h2>Everything Your Home Needs — Under One Roof</h2>
+      <p>We manage every trade, permit, and detail so you don't have to. Full-service renovation from start to finish.</p>
+    </div>
+    <div class="svc-grid">
+
+      <div class="svc-card">
+        <div class="svc-no">01</div>
+        <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="svc-name">Kitchen Renovations</div>
+        <p class="svc-desc">Full gut-and-rebuilds or targeted refreshes. Custom cabinetry, quartz countertops, and top-tier finishes designed to match how you live.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-no">02</div>
+        <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M9 6H5a2 2 0 00-2 2v3a2 2 0 002 2h4m6 0h4a2 2 0 002-2V8a2 2 0 00-2-2h-4m-6 0V4m0 2v12m0 0v2m6-14v12"/></svg></div>
+        <div class="svc-name">Bathroom Remodels</div>
+        <p class="svc-desc">Tile, glass enclosures, soaker tubs, vanities, and heated floors. We coordinate all plumbing and electrical for a stress-free experience.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-no">03</div>
+        <div class="svc-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div>
+        <div class="svc-name">Basement Finishing</div>
+        <p class="svc-desc">Convert raw space into legal secondary suites, home theatres, gyms, or family rooms — all permit-ready and up to Ontario Building Code.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-no">04</div>
+        <div class="svc-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div class="svc-name">Home Additions</div>
+        <p class="svc-desc">Second floors, rear extensions, in-law suites — designed to blend seamlessly with your existing home, structurally sound and beautifully finished.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-no">05</div>
+        <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <div class="svc-name">Flooring &amp; Tile</div>
+        <p class="svc-desc">Hardwood, engineered wood, luxury vinyl, porcelain, and natural stone — precision installation for every room, including stairs and intricate tile patterns.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-no">06</div>
+        <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M2 20h20M5 20V10l7-7 7 7v10"/><rect x="9" y="14" width="6" height="6"/></svg></div>
+        <div class="svc-name">Exterior &amp; Decks</div>
+        <p class="svc-desc">Composite decks, siding replacement, window and door upgrades, and driveway resurfacing to maximize curb appeal and outdoor living.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PROJECTS ═══════ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sh">
+      <span class="tag-pill">Our Portfolio</span>
+      <h2>Recent Work Across the GTA</h2>
+      <p>Every project is a transformation. Here's a look at recent renovations completed in Toronto and surrounding communities.</p>
+    </div>
+
+    <div class="gallery">
+      <!-- Slot 1 – Kitchen, Etobicoke (wide) -->
+      <div class="gc g1">
+        <img
+          src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200&auto=format&fit=crop&q=80"
+          alt="Modern open-concept kitchen renovation in Etobicoke"
+          loading="lazy"
+        />
+        <div class="gc-info">
+          <div class="gc-loc">Etobicoke, ON</div>
+          <div class="gc-name">Modern Open-Concept Kitchen</div>
+          <div class="gc-type">Full Kitchen Renovation · $74,000</div>
+        </div>
+      </div>
+      <!-- Slot 2 – Bathroom, North York -->
+      <div class="gc g2">
+        <img
+          src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&auto=format&fit=crop&q=80"
+          alt="Spa master bathroom in North York"
+          loading="lazy"
+        />
+        <div class="gc-info">
+          <div class="gc-loc">North York, ON</div>
+          <div class="gc-name">Spa Master Bathroom</div>
+          <div class="gc-type">Bathroom Remodel · $36,000</div>
+        </div>
+      </div>
+      <!-- Slot 3 – Basement, Mississauga -->
+      <div class="gc g3">
+        <img
+          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&auto=format&fit=crop&q=80"
+          alt="Finished basement suite in Mississauga"
+          loading="lazy"
+        />
+        <div class="gc-info">
+          <div class="gc-loc">Mississauga, ON</div>
+          <div class="gc-name">Legal Basement Suite</div>
+          <div class="gc-type">Basement Finish · $58,000</div>
+        </div>
+      </div>
+      <!-- Slot 4 – Full Home, Oakville -->
+      <div class="gc g4">
+        <img
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&auto=format&fit=crop&q=80"
+          alt="Full home renovation in Oakville"
+          loading="lazy"
+        />
+        <div class="gc-info">
+          <div class="gc-loc">Oakville, ON</div>
+          <div class="gc-name">Complete Home Renovation</div>
+          <div class="gc-type">Full Home · $172,000</div>
+        </div>
+      </div>
+      <!-- Slot 5 – Deck, Brampton -->
+      <div class="gc g5">
+        <img
+          src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=800&auto=format&fit=crop&q=80"
+          alt="Composite deck in Brampton"
+          loading="lazy"
+        />
+        <div class="gc-info">
+          <div class="gc-loc">Brampton, ON</div>
+          <div class="gc-name">Composite Deck &amp; Pergola</div>
+          <div class="gc-type">Exterior Addition · $27,000</div>
+        </div>
+      </div>
+      <!-- Slot 6 – Flooring, Scarborough -->
+      <div class="gc g6">
+        <img
+          src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=900&auto=format&fit=crop&q=80"
+          alt="Hardwood flooring in Scarborough home"
+          loading="lazy"
+        />
+        <div class="gc-info">
+          <div class="gc-loc">Scarborough, ON</div>
+          <div class="gc-name">White Oak Hardwood Floors</div>
+          <div class="gc-type">Flooring · $18,500</div>
+        </div>
+      </div>
+      <!-- Slot 7 – Living Room, Richmond Hill (wide) -->
+      <div class="gc g7">
+        <img
+          src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&auto=format&fit=crop&q=80"
+          alt="Open plan living room renovation in Richmond Hill"
+          loading="lazy"
+        />
+        <div class="gc-info">
+          <div class="gc-loc">Richmond Hill, ON</div>
+          <div class="gc-name">Open-Plan Living Room</div>
+          <div class="gc-type">Interior Renovation · $44,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ WHY US ═══════ -->
+<section id="why">
+  <div class="wrap">
+    <div class="why-layout">
+      <!-- Photo stack -->
+      <div class="photo-stack">
+        <div class="ps-main">
+          <img
+            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&auto=format&fit=crop&q=80"
+            alt="Renovation team at work"
+          />
+        </div>
+        <div class="ps-accent">
+          <img
+            src="https://images.unsplash.com/photo-1534398079543-7ae6d016b86a?w=600&auto=format&fit=crop&q=80"
+            alt="Finished kitchen detail"
+          />
+        </div>
+        <div class="ps-badge">
+          <div class="ps-badge-n">A+</div>
+          <div class="ps-badge-t">BBB Rating</div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div>
+        <span class="tag-pill">Why Choose Us</span>
+        <h2 style="font-family:var(--head);font-size:clamp(28px,3.2vw,46px);font-weight:700;color:var(--white);line-height:1.12;margin-top:20px">Toronto Homeowners Trust Grand Scale</h2>
+        <p style="font-size:15px;color:var(--mute);line-height:1.75;margin-top:14px">We've been building relationships — and beautiful spaces — across the GTA since 2018. Here's what sets us apart.</p>
+
+        <div class="why-pts">
+          <div class="why-pt">
+            <div class="why-pt-ico"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div>
+              <div class="why-pt-h">Fully Licensed &amp; Insured</div>
+              <p class="why-pt-p">Full liability insurance plus WSIB coverage. All trades licensed with the Ontario College of Trades — your project is protected at every stage.</p>
+            </div>
+          </div>
+          <div class="why-pt">
+            <div class="why-pt-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <div class="why-pt-h">On-Time, On-Budget — Guaranteed</div>
+              <p class="why-pt-p">Detailed schedules, fixed-price contracts, and zero hidden costs. What we quote is what you pay — no surprises at the final invoice.</p>
+            </div>
+          </div>
+          <div class="why-pt">
+            <div class="why-pt-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+            <div>
+              <div class="why-pt-h">Dedicated Project Manager</div>
+              <p class="why-pt-p">Every client gets a single point of contact overseeing your project from design through final walkthrough. You'll always know exactly where things stand.</p>
+            </div>
+          </div>
+          <div class="why-pt">
+            <div class="why-pt-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div>
+              <div class="why-pt-h">2-Year Workmanship Warranty</div>
+              <p class="why-pt-p">We stand behind every nail, tile, and coat of paint with an industry-leading 2-year warranty covering all labour. Quality built to last.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ REVIEWS ═══════ -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="reviews-top">
+      <div class="sh" style="margin-bottom:0">
+        <span class="tag-pill">Client Reviews</span>
+        <h2>What Our Clients Are Saying</h2>
+      </div>
+      <div class="reviews-score">
+        <div class="rs-n">4.9</div>
+        <div class="rs-s">★★★★★</div>
+        <div class="rs-l">Based on 180+ Google Reviews</div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="rv">
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">"Grand Scale completely transformed our Etobicoke bungalow. The kitchen is stunning and the crew was respectful of our home the entire time. They finished two days ahead of schedule — we honestly couldn't believe it. Would hire them again without hesitation."</p>
+        <div class="rv-auth">
+          <div class="rv-av">MR</div>
+          <div>
+            <div class="rv-name">Maria R.</div>
+            <div class="rv-loc">Etobicoke, ON · Kitchen Renovation</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv">
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">"After two bad experiences with other contractors, Grand Scale restored my faith. Transparent pricing, zero surprises, and our basement suite honestly looks like a luxury apartment. The rental income alone paid for half the reno in the first year."</p>
+        <div class="rv-auth">
+          <div class="rv-av">JS</div>
+          <div>
+            <div class="rv-name">Jason S.</div>
+            <div class="rv-loc">North York, ON · Basement Suite</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sh">
+      <span class="tag-pill">Get In Touch</span>
+      <h2>Ready to Start Your Project?</h2>
+      <p>Fill out the form and we'll get back to you within 24 hours with a free, no-obligation consultation.</p>
+    </div>
+
+    <div class="contact-layout">
+      <div>
+        <div class="c-info-cards">
+          <div class="c-card">
+            <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <div class="c-lbl">Our Office</div>
+              <div class="c-val">307 Bering Ave #2<br/>Etobicoke, ON M8Z 3A5</div>
+            </div>
+          </div>
+          <div class="c-card">
+            <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg></div>
+            <div>
+              <div class="c-lbl">Phone</div>
+              <div class="c-val"><a href="tel:6474983998">647 498 3998</a></div>
+            </div>
+          </div>
+          <div class="c-card">
+            <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div>
+              <div class="c-lbl">Email</div>
+              <div class="c-val"><a href="mailto:info@grandscalerenovation.com">info@grandscalerenovation.com</a></div>
+            </div>
+          </div>
+          <div class="c-card" style="border-bottom:none">
+            <div class="c-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <div class="c-lbl">Business Hours</div>
+              <div class="c-val">Mon – Fri: 7:30 AM – 6:00 PM<br/>Saturday: 9:00 AM – 3:00 PM</div>
+            </div>
+          </div>
+        </div>
+        <div class="areas">
+          <h4>Serving All of the GTA</h4>
+          <p>Toronto · Etobicoke · North York · Scarborough · Mississauga · Brampton · Oakville · Burlington · Markham · Richmond Hill · Vaughan · Pickering</p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="c-form">
+        <div class="f-row">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="John" /></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith" /></div>
+        </div>
+        <div class="f-row">
+          <div class="fg"><label>Phone</label><input type="tel" placeholder="416 000 0000" /></div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="you@email.com" /></div>
+        </div>
+        <div class="fg">
+          <label>Service</label>
+          <select>
+            <option value="">Select a service…</option>
+            <option>Kitchen Renovation</option>
+            <option>Bathroom Remodel</option>
+            <option>Basement Finishing</option>
+            <option>Home Addition</option>
+            <option>Flooring &amp; Tile</option>
+            <option>Exterior &amp; Decks</option>
+            <option>Full Home Renovation</option>
+            <option>Other / Not Sure Yet</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Approximate Budget</label>
+          <select>
+            <option value="">Select a range…</option>
+            <option>Under $25,000</option>
+            <option>$25,000 – $50,000</option>
+            <option>$50,000 – $100,000</option>
+            <option>$100,000 – $200,000</option>
+            <option>$200,000+</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Project Details</label>
+          <textarea placeholder="Tell us about your project — scope, timeline, any specific requirements…"></textarea>
+        </div>
+        <button class="f-submit" onclick="onSubmit(event)">Request My Free Quote →</button>
+        <p class="f-note">No spam. No obligation. We typically respond within 4 hours on business days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" style="height:38px">
+            <rect width="52" height="52" rx="5" fill="#c8963a"/>
+            <path d="M31 17H21Q14 17 14 24V28Q14 35 21 35H31V27H25" stroke="#0c0b0a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="33" y="17" width="6" height="6" rx="1.5" fill="#0c0b0a" opacity=".35"/>
+          </svg>
+        </div>
+        <div class="f-brand-name">Grand Scale Renovation</div>
+        <p class="f-brand-p">Toronto's trusted renovation partner since 2018. Delivering quality craftsmanship across the GTA — on time and on budget.</p>
+        <div class="f-brand-addr">
+          📍 307 Bering Ave #2, Etobicoke, ON M8Z 3A5<br/>
+          📞 <a href="tel:6474983998">647 498 3998</a>
+        </div>
+      </div>
+      <div>
+        <div class="fc-h">Services</div>
+        <ul class="fc-l">
+          <li><a href="#services">Kitchen Renovations</a></li>
+          <li><a href="#services">Bathroom Remodels</a></li>
+          <li><a href="#services">Basement Finishing</a></li>
+          <li><a href="#services">Home Additions</a></li>
+          <li><a href="#services">Flooring &amp; Tile</a></li>
+          <li><a href="#services">Exterior &amp; Decks</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fc-h">Service Areas</div>
+        <ul class="fc-l">
+          <li><a href="#">Toronto</a></li>
+          <li><a href="#">Etobicoke</a></li>
+          <li><a href="#">Mississauga</a></li>
+          <li><a href="#">North York</a></li>
+          <li><a href="#">Brampton</a></li>
+          <li><a href="#">Oakville</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fc-h">Company</div>
+        <ul class="fc-l">
+          <li><a href="#why">About Us</a></li>
+          <li><a href="#projects">Our Portfolio</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2024 Grand Scale Renovation. All rights reserved. | grandscalerenovation.com</span>
+      <span>Licensed &amp; Insured · WSIB Certified · Ontario College of Trades Member</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════ JS ═══════ -->
+<script>
+  // Sticky nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 50), { passive: true });
+
+  // Mobile nav
+  document.getElementById('burger').addEventListener('click', () => document.getElementById('mob').classList.add('open'));
+  document.getElementById('mob-close').addEventListener('click', closeMob);
+  function closeMob() { document.getElementById('mob').classList.remove('open'); }
+
+  // Form submit feedback
+  function onSubmit(e) {
+    const btn = e.currentTarget;
+    btn.textContent = '✓ Request Sent! We\'ll be in touch soon.';
+    btn.style.background = '#2d6e2d';
+    btn.style.color = '#fff';
+    setTimeout(() => {
+      btn.textContent = 'Request My Free Quote →';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 5000);
+  }
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.svc-card, .gc, .rv, .why-pt, .c-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
